@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ХК «Семена Алтая» — Барнаул</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: rgb(43, 46, 87);
+      --accent: rgb(87, 158, 56);
+      --bg: #0f111a;
+      --card-bg: #161925;
+      --text: #e6e8ec;
+      --text-muted: #a0a7b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: relative;
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+
+    .header-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://i126.fastpic.org/thumb/2026/0121/d1/6ac869f6f65ccdeaeab26e9922bea0d1.jpeg') center/cover no-repeat;
+      z-index: 1;
+    }
+
+    .header-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.55); /* Чёрный оверлей для читаемости */
+      z-index: 2;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 3;
+      max-width: 800px;
+    }
+
+    .header-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(to right, #ffffff, #c0d0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-content p {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.5;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.8rem;
+      padding: 1.2rem;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.4rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .dual-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.75rem 0.6rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    tr.highlight {
+      background: rgba(87, 158, 56, 0.08);
+    }
+
+    tr.highlight td {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: var(--accent);
+      caption-side: top;
+    }
+
+    .news-list {
+      list-style: none;
+    }
+
+    .news-item {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+    }
+
+    .news-date {
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1.4rem;
+      margin-top: 1rem;
+    }
+
+    .player {
+      text-align: center;
+    }
+
+    .player img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #222736;
+      margin-bottom: 0.6rem;
+    }
+
+    .player p {
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .player strong {
+      color: white;
+      display: block;
+    }
+
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-item a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    a:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-bg"></div>
+    <div class="header-overlay"></div>
+    <div class="header-content">
+      <h1>ХК «Семена Алтая»</h1>
+      <p>«Кубок края» среди взрослых команд<br>Барнаульская зона, группа «E» • Сезон 2024/2025</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#tables">Турнирные таблицы</a>
+    <a href="#news">Новости</a>
+    <a href="#team">Команда</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+
+  <main>
+
+    <div class="dual-grid">
+      <!-- Турнирные таблицы -->
+      <div class="card" id="tables">
+        <h2 class="section-title">Турнирные таблицы</h2>
+
+        <table>
+          <caption>АК 2025/2026</caption>
+          <thead><tr><th>#</th><th>Клуб</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Ш</th><th>%</th><th>О</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>СкиФ (Барнаул)</td><td>8</td><td>6</td><td>1</td><td>1</td><td>51-22</td><td>81</td><td>13</td></tr>
+            <tr><td>2</td><td>Атлант (Барнаул)</td><td>8</td><td>6</td><td>1</td><td>1</td><td>43-21</td><td>81</td><td>13</td></tr>
+            <tr><td>3</td><td>Рубин (Барнаул)</td><td>9</td><td>5</td><td>2</td><td>2</td><td>53-33</td><td>67</td><td>12</td></tr>
+            <tr><td>4</td><td>Старт (Новоалтайск)</td><td>9</td><td>4</td><td>2</td><td>3</td><td>25-26</td><td>56</td><td>10</td></tr>
+            <tr><td>5</td><td>Сибирь (Барнаул)</td><td>8</td><td>3</td><td>1</td><td>4</td><td>27-41</td><td>44</td><td>7</td></tr>
+            <tr><td>6</td><td>Вымпел (Прутское)</td><td>8</td><td>2</td><td>1</td><td>5</td><td>31-42</td><td>31</td><td>5</td></tr>
+            <tr><td>7</td><td>Школа им. А. Черепанова</td><td>7</td><td>2</td><td>0</td><td>5</td><td>30-41</td><td>29</td><td>4</td></tr>
+            <tr><td>8</td><td>Разведка (Барнаул)</td><td>7</td><td>0</td><td>0</td><td>7</td><td>18-52</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+
+        <table style="margin-top: 1.6rem;">
+          <caption>Любители B 2025/2026</caption>
+          <thead><tr><th>#</th><th>Клуб</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Ш</th><th>%</th><th>О</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td>1</td><td>Семена Алтая (Барнаул)</td><td>19</td><td>16</td><td>2</td><td>1</td><td>97-26</td><td>89</td><td>34</td></tr>
+            <tr><td>2</td><td>Белые медведи (Барнаул)</td><td>19</td><td>16</td><td>1</td><td>2</td><td>94-32</td><td>87</td><td>33</td></tr>
+            <tr><td>3</td><td>Лидер (Барнаул)</td><td>18</td><td>14</td><td>0</td><td>4</td><td>63-33</td><td>78</td><td>28</td></tr>
+            <tr><td>4</td><td>Ряд сервис (Барнаул)</td><td>18</td><td>13</td><td>2</td><td>3</td><td>91-37</td><td>78</td><td>28</td></tr>
+            <tr><td>5</td><td>Звезда (Сибирский)</td><td>18</td><td>11</td><td>0</td><td>7</td><td>55-45</td><td>61</td><td>22</td></tr>
+            <tr><td>6</td><td>GSM22 (Барнаул)</td><td>18</td><td>9</td><td>2</td><td>7</td><td>61-64</td><td>56</td><td>20</td></tr>
+            <tr><td>7</td><td>Айсберг (Барнаул)</td><td>18</td><td>9</td><td>1</td><td>8</td><td>53-55</td><td>53</td><td>19</td></tr>
+            <tr><td>8</td><td>Ирбис (Барнаул)</td><td>19</td><td>8</td><td>3</td><td>8</td><td>62-70</td><td>50</td><td>19</td></tr>
+            <tr><td>9</td><td>Спартак (Барнаул)</td><td>19</td><td>9</td><td>1</td><td>9</td><td>66-70</td><td>50</td><td>19</td></tr>
+            <tr><td>10</td><td>Прайд (Барнаул)</td><td>2</td><td>1</td><td>1</td><td>0</td><td>8-5</td><td>75</td><td>3</td></tr>
+          </tbody>
+        </table>
+
+        <table style="margin-top: 1.6rem;">
+          <caption>Ветераны 2025/2026</caption>
+          <thead><tr><th>#</th><th>Клуб</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Ш</th><th>%</th><th>О</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Старт (Новоалтайск)</td><td>2</td><td>2</td><td>0</td><td>0</td><td>9-5</td><td>100</td><td>4</td></tr>
+            <tr><td>2</td><td>Полимер (Барнаул)</td><td>2</td><td>1</td><td>1</td><td>0</td><td>16-6</td><td>75</td><td>3</td></tr>
+            <tr><td>3</td><td>СкиФ (Барнаул)</td><td>3</td><td>1</td><td>1</td><td>1</td><td>10-8</td><td>50</td><td>3</td></tr>
+            <tr><td>4</td><td>Лидер (Барнаул)</td><td>2</td><td>1</td><td>0</td><td>1</td><td>4-4</td><td>50</td><td>2</td></tr>
+            <tr><td>5</td><td>Титан (Барнаул)</td><td>3</td><td>0</td><td>0</td><td>3</td><td>5-21</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Новости -->
+      <div class="card" id="news">
+        <h2 class="section-title">Последние новости</h2>
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="news-date">18 янв</span> Победа над «Разведкой» 8:2
+          </li>
+          <li class="news-item">
+            <span class="news-date">15 янв</span> Турнир ветеранов стартовал
+          </li>
+          <li class="news-item">
+            <span class="news-date">10 янв</span> Новый игрок присоединился к составу
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Полный состав -->
+    <div class="card" id="team">
+      <h2 class="section-title">Состав команды</h2>
+      <div class="team-grid">
+        <div class="player">
+          <img src="https://via.placeholder.com/130/161925/579E38?text=ММ" alt="Маслаков М.">
+          <p><strong>Маслаков М.</strong> №44<br>Вратарь</p>
+        </div>
+        <div class="player">
+          <img src="https://via.placeholder.com/130/161925/579E38?text=ФП" alt="Федоров П.">
+          <p><strong>Федоров П.</strong> №1<br>Вратарь</p>
+        </div>
+        <div class="player">
+          <img src="https://via.placeholder.com/130/161925/579E38?text=ЖН" alt="Жилинков Н.">
+          <p><strong>Жилинков Н.</strong> №13<br>Защитник</p>
+        </div>
+        <div class="player">
+          <img src="https://via.placeholder.com/130/161925/579E38?text=ДА" alt="Домников А.">
+          <p><strong>Домников А.</strong> №77<br>Защитник</p>
+        </div>
+        <div class="player">
+          <img src="https://via.placeholder.com/130/161925/579E38?text=КА" alt="Кузнецов А.">
+          <p><strong>Кузнецов А.</strong> №23<br>Защитник</p>
+        </div>
+        <div class="player">
+          <img src="https://via.placeholder.com/130/161925/579E38?text=ГМ" alt="Гришков М.">
+          <p><strong>Гришков М.</strong> №55<br>Нападающий</p>
+        </div>
+        <div class="player">
+          <img src="https://via.placeholder.com/130/161925/579E38?text=СЯ" alt="Свинарчук Я.">
+          <p><strong>Свинарчук Я.</strong> №71<br>Нападающий</p>
+        </div>
+        <div class="player">
+          <img src="https://via.placeholder.com/130/161925/579E38?text=КИ" alt="Кунгуров И.">
+          <p><strong>Кунгуров И.</strong> №88<br>Нападающий</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Контакты -->
+    <div class="card" id="contacts">
+      <h2 class="section-title">Контакты</h2>
+      <div class="contacts">
+        <div class="contact-item">📧 <a href="mailto:info@semena-altaya.ru">info@semena-altaya.ru</a></div>
+        <div class="contact-item">🏟️ Ледовая арена «Сибирь», Барнаул</div>
+        <div class="contact-item">
+          <a href="https://vk.com/skiph" target="_blank">VK</a> |
+          <a href="#" target="_blank">Telegram</a> |
+          <a href="#" target="_blank">Instagram</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 ХК «Семена Алтая». Все права защищены.
+  </footer>
+
+</body>
+</html>
